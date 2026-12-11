@@ -1,0 +1,23 @@
+flowchart TD
+    A([Mulai]) --> B[/Masukkan jumlah karyawan N/]
+    B --> C{N bilangan bulat positif?}
+    C -- Tidak --> B
+    C -- Ya --> D[Siapkan nama[N], jam[N][5], totalHarian[5]; i = 0]
+    D --> E{i < N?}
+    E -- Tidak --> R[Cari indeks hari dengan total terbesar]
+    E -- Ya --> F[/Masukkan nama karyawan i/]
+    F --> G[j = 0; totalKaryawan = 0]
+    G --> H{j < 5?}
+    H -- Ya --> I[/Masukkan jam hari j/]
+    I --> J{Jam bilangan bulat 0–12?}
+    J -- Tidak --> K[/Tampilkan 'Invalid hours, please try again!'/]
+    K --> I
+    J -- Ya --> L[Simpan jam; tambah totalKaryawan dan totalHarian[j]]
+    L --> M[j = j + 1]
+    M --> H
+    H -- Tidak --> N[max = findMaxHours(jam[i]); status = determineOvertimeStatus(totalKaryawan)]
+    N --> O[/Tampilkan nama, total, maksimum, status/]
+    O --> P[i = i + 1]
+    P --> E
+    R --> S[/Tampilkan total untuk hari 1–5 dan hari tertinggi/]
+    S --> T([Selesai])

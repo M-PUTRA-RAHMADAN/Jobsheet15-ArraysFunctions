@@ -1,0 +1,28 @@
+flowchart TD
+    A([Mulai]) --> B[studentCount = passedCount = failedCount = 0]
+    B --> C[studentCount = studentCount + 1]
+    C --> D[/Masukkan nama, Quiz, Midterm, Final Exam/]
+    D --> E{Setiap nilai numerik dan 0–100?}
+    E -- Tidak --> F[/Tampilkan kesalahan; minta ulang nilai yang sama/]
+    F --> E
+    E -- Ya --> G[i = 0; totalAssignment = 0]
+    G --> H{i < 5?}
+    H -- Ya --> I[/Masukkan nilai Assignment ke-i/]
+    I --> J{Nilai numerik dan 0–100?}
+    J -- Tidak --> K[/Tampilkan kesalahan; minta ulang nilai/]
+    K --> I
+    J -- Ya --> L[Tambahkan nilai ke totalAssignment]
+    L --> M[i = i + 1]
+    M --> H
+    H -- Tidak --> N[assignmentAverage = totalAssignment / 5]
+    N --> O[FG = calculateFinalGrade\nQuiz 35% + Midterm 15% + Final 30% + Assignment 20%]
+    O --> P{determineStatus: FG > 50?}
+    P -- Ya --> Q[status = PASS; passedCount++]
+    P -- Tidak --> R[status = FAIL; failedCount++]
+    Q --> S[/Tampilkan nama, FG, status/]
+    R --> S
+    S --> T[/Tanya 'Add another student? (y/n)'/]
+    T --> U{Jawaban y?}
+    U -- Ya --> C
+    U -- Tidak --> V[/Tampilkan jumlah mahasiswa, lulus, gagal/]
+    V --> W([Selesai])

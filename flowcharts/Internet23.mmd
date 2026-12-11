@@ -1,0 +1,20 @@
+flowchart TD
+    A([Mulai]) --> B[Inisialisasi Scanner, array hasil[5], gagal = 0, i = 0]
+    B --> C{i < 5?}
+    C -- Ya --> D[/Masukkan hasil tes ke-i/]
+    D --> E{Input angka valid dan >= 0?}
+    E -- Tidak --> F[Tampilkan pesan; minta ulang hasil tes yang sama]
+    F --> D
+    E -- Ya --> G{hasil tes = 0?}
+    G -- Ya --> H[gagal = gagal + 1]
+    G -- Tidak --> I[Nilai tes sukses]
+    H --> J[i = i + 1]
+    I --> J
+    J --> C
+    C -- Tidak --> K[avg = calculateAverage\nhasil tes sukses / jumlah sukses]
+    K --> L{avg >= 20?}
+    L -- Ya --> M[status = ACCEPTABLE]
+    L -- Tidak --> N[status = NOT ACCEPTABLE]
+    M --> O[/Tampilkan jumlah gagal, rata-rata, status/]
+    N --> O
+    O --> P([Selesai])
